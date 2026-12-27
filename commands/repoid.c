@@ -22,11 +22,12 @@ int repoid(char **input) {
     return 1;
   }
   for (int i = 0; mlist[i] != nullptr; i++) {
+    mlist[i][strcspn(mlist[i], "\n")] = '\0';
     char tmp[9];
     snprintf(tmp, 9, "%08x", fnv1a(mlist[i]));
     if (strcmp(entered, tmp) == 0) {
       free(entered);
-      printf("%s", mlist[i]);
+      puts(mlist[i]);
       return 0;
     }
   }
