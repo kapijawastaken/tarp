@@ -6,11 +6,12 @@
 
 #define MAX_MIRRORS 32
 #define MAX_MIRRORS_LEN 128
+#define CFGFILE "/etc/tarp/mirrors"
 
 char **mirrors(enum PKG type) {
-  FILE *fp = fopen("/etc/tarp/mirrors", "r");
+  FILE *fp = fopen(CFGFILE, "r");
   if (!fp) {
-    fprintf(stderr, "/etc/tarp/mirrors not found!");
+    fputs(CFGFILE " not found!\n", stderr);
     return nullptr;
   }
 

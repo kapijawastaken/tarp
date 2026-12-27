@@ -10,7 +10,7 @@ int count() {
   int n = scandir("/var/lib/pkgtools/packages", &entries, nullptr, nullptr);
 
   if (n < 0) {
-    fprintf(stderr, "Failed to read /var/lib/pkgtools/packages!\n");
+    fputs("Failed to read /var/lib/pkgtools/packages!\n", stderr);
     return 1;
   }
   

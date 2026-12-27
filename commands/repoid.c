@@ -17,7 +17,7 @@ int repoid(char **input) {
   char *entered = strdup(input[0]);
   char **mlist = mirrors(TZ);
   if (mlist == nullptr) {
-    fprintf(stderr, "No repos available!\n");
+    fputs("No repos available!\n", stderr);
     free(entered);
     return 1;
   }
@@ -31,6 +31,6 @@ int repoid(char **input) {
     }
   }
   free(entered);
-  fprintf(stderr, "Entered RepoID doesn't match any repos!\n");
+  fputs("Entered RepoID doesn't match any repos!\n", stderr);
   return 1;
 }

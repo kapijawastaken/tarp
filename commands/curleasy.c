@@ -14,7 +14,8 @@ int download(char *url, char *outfilename) {
   if (curl) {
     fp = fopen(outfilename, "w");
     if (!fp) {
-      fprintf(stderr, "\nFailed to create %s!\n", outfilename);
+      fprintf(stderr, "Failed to create %s!\n", outfilename);
+      curl_easy_cleanup(curl);
       return 1;
     }
     curl_easy_setopt(curl, CURLOPT_URL, url);
@@ -23,6 +24,8 @@ int download(char *url, char *outfilename) {
     res = curl_easy_perform(curl);
     if (res != CURLE_OK) {
       fprintf(stderr, "curl failed: %s\n", curl_easy_strerror(res));
+      curl_easy_cleanup(curl);
+      fclose(fp);
       return 1;
     }
     curl_easy_cleanup(curl);

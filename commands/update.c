@@ -25,10 +25,9 @@ int update(enum update_type type) {
   char *checksum_path = nullptr, *signature_path = nullptr, *gpg_key_path = nullptr;
   char repoid[9];
   if (mlist == nullptr) {
-    fprintf(stderr, "%s\n",
-	    "You don't have any mirrors set!\n"
-	    "Go and do that by uncommenting one "
-	    "or more mirrors in /etc/tarp/mirrors.");
+    fputs("You don't have any mirrors set!\n"
+	  "Go and do that by uncommenting one "
+	  "or more mirrors in /etc/tarp/mirrors.\n", stderr);
     return 1;
   }
   for (int i = 0; mlist[i] != nullptr; i++) {
@@ -46,7 +45,7 @@ int update(enum update_type type) {
       asprintf(&checksum_path, "%s/CHECKSUMS.md5", tmpdir(mlist[i]));
       if (access(tmpdir(mlist[i]), W_OK) == -1) {
 	if (mkdir("/tmp/tarp", 0755) == -1 && errno != EEXIST) { // rwx,rx,rx
-	  fprintf(stderr, "Failed to create temporary directory /tmp/tarp!\n");
+	  fputs("Failed to create temporary directory /tmp/tarp!\n", stderr);
 	  return 1;
 	}
 	if (mkdir(tmpdir(mlist[i]), 0755) == -1 && errno != EEXIST) { // rwx,rx,rx
@@ -82,7 +81,7 @@ int update(enum update_type type) {
       asprintf(&signature_path, "%s/CHECKSUMS.md5.asc", tmpdir(mlist[i]));
       if (access(tmpdir(mlist[i]), W_OK) == -1) {
 	if (mkdir("/tmp/tarp", 0755) == -1 && errno != EEXIST) { // rwx,rx,rx
-	  fprintf(stderr, "Failed to create temporary directory /tmp/tarp!\n");
+	  fputs("Failed to create temporary directory /tmp/tarp!\n", stderr);
 	  return 1;
 	}
 	if (mkdir(tmpdir(mlist[i]), 0755) == -1 && errno != EEXIST) { // rwx,rx,rx
@@ -119,7 +118,7 @@ int update(enum update_type type) {
       asprintf(&gpg_key_path, "%s/GPG-KEY", tmpdir(mlist[i]));
       if (access(tmpdir(mlist[i]), W_OK) == -1) {
 	if (mkdir("/tmp/tarp", 0755) == -1 && errno != EEXIST) { // rwx,rx,rx
-	  fprintf(stderr, "Failed to create temporary directory /tmp/tarp!\n");
+	  fputs("Failed to create temporary directory /tmp/tarp!\n", stderr);
 	  return 1;
 	}
 	if (mkdir(tmpdir(mlist[i]), 0755) == -1 && errno != EEXIST) { // rwx,rx,rx

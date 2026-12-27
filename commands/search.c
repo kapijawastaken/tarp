@@ -18,10 +18,9 @@ int search(char **search_arg) {
   char buffer[256];
   
   if (mlist == nullptr) {
-    fprintf(stderr, "%s\n",
-	    "You don't have any mirrors set!\n"
-	    "Go and do that by uncommenting one "
-	    "or more mirrors in /etc/tarp/mirrors.");
+    fputs("You don't have any mirrors set!\n"
+	  "Go and do that by uncommenting one "
+	  "or more mirrors in /etc/tarp/mirrors.\n", stderr);
     return 1;
   }
   
