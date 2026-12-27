@@ -22,7 +22,10 @@ static char *tmpdir(char *str) {
 
 int update(enum update_type type) {
   char **mlist = mirrors(TZ);
-  char *checksum_path = nullptr, *signature_path = nullptr, *gpg_key_path = nullptr;
+  char *checksum_path = nullptr;
+  char *signature_path = nullptr;
+  char *changelog_path = nullptr;
+  char *gpg_key_path = nullptr;
   char repoid[9];
   if (mlist == nullptr) {
     fputs("You don't have any mirrors set!\n"
@@ -113,7 +116,44 @@ int update(enum update_type type) {
       }
       free(signature_url);
       free(signature_path);
+      
+      asprintf(&changelog_path, "%s/ChangeLog.txt", tmpdir(mlist[i]));
+      if (access(tmpdir(mlist[i]), W_OK) == -1) {
+	if (mkdir("/tmp/tarp", 0755) == -1 && errno != EEXIST) { // rwx,rx,rx
+	  fputs("Failed to create temporary directory /tmp/tarp!\n", stderr);
+	  return 1;
+	}
+	if (mkdir(tmpdir(mlist[i]), 0755) == -1 && errno != EEXIST) { // rwx,rx,rx
+	  fprintf(stderr, "Failed to create temporary directory %s!\n",
+		  tmpdir(mlist[i]));
+	  return 1;
+	}
+      }
+
+      char *changelog_url = nullptr;
+      asprintf(&changelog_url, "%sChangeLog.txt", mlist[i]);
+
+    changelog:
+      printf("Downloading changelog for repo %s...", repoid);
+      fflush(stdout);  // prints it immediately, needed because no \n
+      if (download(changelog_url, changelog_path) == 1) {
+	fprintf(stderr, "Changelog download for repo %s failed!\n", repoid);
+	printf("Retry? [Y/n] ");
+	int choice = getchar();
+	int c;
+	if (choice != '\n') {
+	  while ((c = getchar()) != '\n' && c != EOF);
+	  // only discard if there's more on the line
+	}
+	if (choice == 'y' || choice == 'Y' || choice == '\n') { goto changelog; }
+      }
+      else {
+	printf("done\n");
+      }
+      free(changelog_url);
+      free(changelog_path);
     }
+      
     if (type == GPG) {
       asprintf(&gpg_key_path, "%s/GPG-KEY", tmpdir(mlist[i]));
       if (access(tmpdir(mlist[i]), W_OK) == -1) {
