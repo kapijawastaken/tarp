@@ -10,23 +10,22 @@
 int shcmd(enum Mode mode, int argc, char **argv) {
 
   char *cmd;
-  
+
   if (argc <= 0) {
     help();
     return 1;
   }
 
-  if (mode == r) {
+  switch (mode) {
+  case r:
     cmd = "removepkg";
-  }
-  
-  else if (mode == i) {
+    break;
+  case i:
     cmd = "installpkg";
-  }
-  
-  else {
-    fprintf(stderr, "You called shcmd() using an"
-	            "unsupported command as input!");
+    break;
+  default:
+    fputs("You called shcmd() using an"
+	  "unsupported command as input!\n", stderr);
     return 1;
   }
 
@@ -42,12 +41,14 @@ int shcmd(enum Mode mode, int argc, char **argv) {
   FILE *fp = popen(cmd, "r");
   free(cmd);
   if (!fp) {
-    fprintf(stderr, "Failed to open a shell!");
-      return 1;
+    fputs("Failed to open a shell!\n", stderr);
+    return 1;
   }
   
   int c; // fgetc returns int, EOF is -1
-  while ((c = fgetc(fp)) != EOF) { putchar(c); } // prints fp int by int
+  while ((c = fgetc(fp)) != EOF) {
+    putchar(c);
+  }
   pclose(fp);
   return 0;
 }
