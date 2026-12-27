@@ -66,7 +66,7 @@ int update(enum update_type type) {
       fflush(stdout);  // prints it immediately, needed because no \n
       if (download(checksum_url, checksum_path) == 1) {
 	fprintf(stderr, "Checksum download for repo %s failed!\n", repoid);
-	printf("Retry? [Y/n] ");
+	puts("Retry? [Y/n] ");
 	int choice = getchar();
 	int c;
 	if (choice != '\n') {
@@ -76,7 +76,7 @@ int update(enum update_type type) {
 	if (choice == 'y' || choice == 'Y' || choice == '\n') { goto checksum; }
       }
       else {
-	printf("done\n");
+	puts("done");
       }
       free(checksum_url);
       free(checksum_path);
@@ -102,7 +102,7 @@ int update(enum update_type type) {
       fflush(stdout);  // prints it immediately, needed because no \n
       if (download(signature_url, signature_path) == 1) {
 	fprintf(stderr, "Signature download for repo %s failed!\n", repoid);
-	printf("Retry? [Y/n] ");
+	puts("Retry? [Y/n] ");
 	int choice = getchar();
 	int c;
 	if (choice != '\n') {
@@ -112,7 +112,7 @@ int update(enum update_type type) {
 	if (choice == 'y' || choice == 'Y' || choice == '\n') { goto signature; }
       }
       else {
-	printf("done\n");
+	puts("done");
       }
       free(signature_url);
       free(signature_path);
@@ -138,7 +138,7 @@ int update(enum update_type type) {
       fflush(stdout);  // prints it immediately, needed because no \n
       if (download(changelog_url, changelog_path) == 1) {
 	fprintf(stderr, "Changelog download for repo %s failed!\n", repoid);
-	printf("Retry? [Y/n] ");
+	puts("Retry? [Y/n] ");
 	int choice = getchar();
 	int c;
 	if (choice != '\n') {
@@ -148,7 +148,7 @@ int update(enum update_type type) {
 	if (choice == 'y' || choice == 'Y' || choice == '\n') { goto changelog; }
       }
       else {
-	printf("done\n");
+	puts("done");
       }
       free(changelog_url);
       free(changelog_path);
@@ -176,7 +176,7 @@ int update(enum update_type type) {
     fflush(stdout);  // prints it immediately, needed because no \n
       if (download(gpg_key_url, gpg_key_path) == 1) {
 	fprintf(stderr, "GPG key download for repo %s failed!\n", repoid);
-	printf("Retry? [Y/n] ");
+	puts("Retry? [Y/n] ");
 	int choice = getchar();
 	int c;
 	if (choice != '\n') {
@@ -186,7 +186,7 @@ int update(enum update_type type) {
 	if (choice == 'y' || choice == 'Y' || choice == '\n') { goto gpg_key; }
       }
       else {
-	printf("done\n");
+	puts("done");
       }
       free(gpg_key_url);
       free(gpg_key_path);

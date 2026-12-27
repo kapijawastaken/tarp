@@ -48,7 +48,7 @@ int search(char **search_arg) {
       size_t len = strlen(line);
       if (len < 4 || strcmp(line + len - 4, ".txz") != 0) { continue; }
       if (strstr(line, entered) != NULL) {
-        printf("%s\n", line);
+        puts(line);
       }
     }
     fclose(checksum_file);
