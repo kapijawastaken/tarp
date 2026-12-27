@@ -14,7 +14,6 @@ A package manager for Slackware that will be able to do everything
 * updating the gpg signature (done)
 * updating the gpg key (done)
 * searching for packages (done)
-* installing new packages (like slackpkg install-new)
 * installing remote packages
 * upgrading remote packages
 * searching for files in packages

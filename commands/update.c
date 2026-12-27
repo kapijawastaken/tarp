@@ -123,6 +123,7 @@ int update(enum update_type type) {
         { "CHECKSUMS.md5", "checksum" },
         { "CHECKSUMS.md5.asc", "signature" },
         { "ChangeLog.txt", "changelog" },
+	{ "MANIFEST.bz2", "manifest" }
       };
 
       for (size_t j = 0; j < sizeof(files) / sizeof(files[0]); j++) {

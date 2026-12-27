@@ -6,7 +6,6 @@
 
 #include "help.h"
 
-
 int shcmd(enum Mode mode, int argc, char **argv) {
 
   char *cmd;
