@@ -14,7 +14,7 @@ int help() {
     "remove, r <package>    Removes a package\n" 
     "update, u              Updates the package list\n" 
     "updategpg, ug          Updates the GPG keys\n" 
-    "help, h                Shows this page\n";
+    "help, h                Shows this page";
   puts(helptext);
   return 0;
 }
