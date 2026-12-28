@@ -16,7 +16,7 @@ A package manager for Slackware that will be able to do everything
 * searching for packages (done)
 * installing remote packages
 * upgrading remote packages
-* searching for files in packages
+* searching for files in packages (done)
 * installing SlackBuilds
 * automatically installing dependencies for packages and SlackBuilds
 

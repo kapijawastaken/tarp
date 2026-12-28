@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "commands/count.h"
+#include "commands/filesearch.h"
 #include "commands/help.h"
 #include "commands/list.h"
 #include "commands/repoid.h"
@@ -26,6 +27,11 @@ int main(int argc, char **argv) {
   else if (strcmp(argv[1], "s") == 0 || strcmp(argv[1], "search") == 0) {
     return search(argv + 2);
   }
+
+  else if (strcmp(argv[1], "fs") == 0 || strcmp(argv[1], "filesearch") == 0) {
+    return filesearch(argv + 2);
+  }
+
   else if (strcmp(argv[1], "r") == 0 || strcmp(argv[1], "remove") == 0) {
     return shcmd(r, argc - 2, argv + 2);
   }

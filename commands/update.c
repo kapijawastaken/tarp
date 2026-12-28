@@ -12,19 +12,13 @@
 #include "curleasy.h"
 #include "fnv1a.h"
 #include "mirrors.h"
-
-static char *tmpdir(char *str) {
-  static char output[19]; // "/tmp/tarp/" + 8 hex chars + null
-  unsigned int h = fnv1a(str);
-  snprintf(output, sizeof(output), "/tmp/tarp/%08x", h);
-  return output;
-}
+#include "tmpdir.h"
 
 static int ensure_repo_tmpdir(const char *dir) {
   if (access(dir, W_OK) == 0)
     return 0;
 
-  if (mkdir("/tmp/tarp", 0755) == 1 && errno != EEXIST) {
+  if (mkdir("/tmp/tarp", 0755) == -1 && errno != EEXIST) {
     fputs("Failed to create temporary directory /tmp/tarp!\n", stderr);
     return 1;
   }
