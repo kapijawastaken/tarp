@@ -1,7 +1,9 @@
+CFLAGS=-std=gnu23 -o tarp -lcurl -lbz2 -Wall -Wextra -Wpedantic
+
 clang:
-	clang -std=gnu23 -o tarp ./main.c ./commands/*.c -lcurl -lbz2 -Wall -Wextra -Wpedantic
+	clang ./main.c ./commands/*.c $(CFLAGS)
 gcc:
-	gcc -std=gnu23 -o tarp ./main.c ./commands/*.c -lcurl -lbz2 -Wall -Wextra -Wpedantic
+	gcc ./main.c ./commands/*.c $(CFLAGS)
 clean:
 	rm tarp
 install:
